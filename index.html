@@ -40,6 +40,9 @@ button:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
 @keyframes write{to{clip-path:inset(-20% -5% -30% 0)}}
 @media (prefers-reduced-motion:reduce){.w{animation:none;clip-path:none}}
 #mute{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#0006;color:var(--paper);border:1px solid #f6ece066;border-radius:20px;padding:6px 14px;font:16px 'Cormorant Garamond',serif}
+.song{display:flex;align-items:center;gap:14px;width:min(360px,88vw);box-sizing:border-box;padding:12px;border-radius:18px;background:#4a0a19;border:1px solid #f6ece044;color:var(--paper);text-decoration:none;text-align:left}
+.song img{width:92px;height:92px;object-fit:cover;border-radius:12px}.song span{flex:1}
+.song i{font-style:normal;width:46px;height:46px;border-radius:50%;background:var(--paper);color:var(--ink);display:grid;place-items:center}
 </style></head><body>
 <canvas id="c"></canvas>
 <section id="wait">
@@ -55,6 +58,7 @@ button:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
 <main id="story" hidden>
  <section id="hello"><h2 class="w">Made with love for you</h2><div class="w year" style="font-size:2.8rem">Welcome 2027</div><p class="w">I hope it’s a happy year for you.</p><p class="w">Scroll down</p></section>
  <section><div class="letter" dir="rtl" lang="ar">هابي نيو ير ياروح قلبي بحبك اوي ياجوني ياحبيبي كل سنه وانتي معايا ومليا عليا الدنيا ربنا يخليكي ليا ياحببتي ويارب تكون سنه سعيد واشوفك اكتر وحده مبسوطه ف الدنيا ويارب تقدري تحققي كل الي بتتمني السنادي واشوفك ديما احسن وحده ف كل حاجه وكدا كدا انا شايف ده من الاول . بجد انا مندمتش يوم اني عرفتك حبيتك اكتر من ايي حاجه وفضلتك عن كل حاجه ف حياتي الحمدالله عدينا حجات كتير حلوه ووحشه مع بعض وعمري ف يوم محسيت ان حبي ليكي قل ولو شرته ربنا يديم وجودك ياحبيبي بحبك اوي اوي اوي كلعاده السنه دي هتنور بيكي ♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️♥️<br><br><br>هابي نيو يير ياجوني</div></section>
+ <section><h2>My favorite song</h2><a class="song" id="song" href="https://youtu.be/fGFB29lQ-Vs" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/fGFB29lQ-Vs/hqdefault.jpg" alt="" onerror="this.remove()"><span><b>Our song</b><br>For you</span><i>▶</i></a><p>Tap to listen</p></section>
  <section id="months"><h2>Memories of the Year</h2><div id="track" tabindex="0" aria-label="Monthly photos, swipe sideways"></div><p>Swipe to see the next month</p></section>
 
 </main>
@@ -91,7 +95,9 @@ $('open').onclick=()=>{
  setTimeout(()=>$('gift').style.opacity=0,2200);
  setTimeout(()=>{$('gift').hidden=true;$('story').hidden=false;scrollTo(0,0)},2800)
 };
-$('mute').onclick=()=>{const off=vol.gain.value>0;vol.gain.value=off?0:1;$('mute').textContent=off?'Music on':'Music off'};
+function music(on){vol.gain.value=on?1:0;if(on)ac.resume();$('mute').textContent=on?'Music off':'Music on'}
+$('mute').onclick=()=>music(vol.gain.value===0);
+$('song').onclick=()=>{if(ac)music(false)};
 const c=$('c'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const P=Array.from({length:90},(_,i)=>({x:Math.random(),y:Math.random(),v:.0005+Math.random()*.0015,k:['#f6ece0','#d9a441','#d8334a'][i%3]}));
 function draw(){
